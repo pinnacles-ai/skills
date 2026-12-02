@@ -14,7 +14,7 @@ description: Apply Pinnacles SEO recommendations from the pinnacles MCP server i
 
 ## The loop
 
-1. Call `get_recommendations` once. It returns a compact row for every open recommendation (`action_id`, type, status, title, page `url`, priority, `off_site`, and the change `targets`), with no paging. It does not carry the changes themselves.
+1. Call `get_recommendations` once. It returns a compact row for every open recommendation (`action_id`, type, status, title, page `url`, `priority` (its place in the Pinnacles queue; 1 is first, and the list is already in that order), `off_site`, and the change `targets`), with no paging. It does not carry the changes themselves.
 2. For each recommendation, read `off_site` first. If it is true, list the recommendation for the user and do not attempt it. Otherwise call `get_recommendation_detail` with its `action_id` to get the changes. Read each change's `operation` (`set`, `append`, `remove`, or `procedure`) and `guidance`. If `guidance` is `null`, show the recommendation to the user rather than guessing. If `value_inline` is `false`, call `get_drafted_content` for the value.
 3. Find the file in the repository that renders the page at `url` (the framework's page, template or layout, the robots or sitemap source, the redirect config). Tell the user which file and why.
 4. Make the edit. Our `suggested_value` is a default you may adapt to fit the page; keep the point of the change (the `why` and `issue_codes`).
